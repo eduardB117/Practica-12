@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica 12 - Generación Automática</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+        table { border-collapse: collapse; width: 100%; max-width: 700px; margin: 20px auto; }
+        th, td { border: 1px solid #333; padding: 10px; }
+        th { background-color: #006241; color: white; }
+        .caja-registro { background: #f4f4f4; padding: 15px; display: inline-block; border-radius: 5px; }
+        input { margin: 5px; padding: 5px; }
+        button { background-color: #006241; color: white; padding: 8px 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Generar  filas con formulario</h2>
+
+    <div class="caja-registro">
+        <input type="number" id="inputLimite" placeholder="¿Cuántas filas quieres?"> <br>
+        <input type="text" id="inputNombre" placeholder="Escribe el nombre aquí">
+        <input type="email" id="inputCorreo" placeholder="Escribe el correo aquí"> <br>
+        
+        <button onclick="generarFilas()">Generar Filas Automáticamente</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+            </tr>
+        </thead>
+        <tbody id="miTabla">
+            </tbody>
+    </table>
+
+    <script>
+        function generarFilas() {
+            // 1. Capturamos lo datos escritos en las tres cajitas
+            let limite = parseInt(document.getElementById('inputLimite').value);
+            let nombre = document.getElementById('inputNombre').value;
+            let correo = document.getElementById('inputCorreo').value;
+            let tabla = document.getElementById('miTabla');
+
+            // 2. Limpiamos la tabla por si ya habías generado filas antes
+            tabla.innerHTML = "";
+
+            // 3. Verificamos que sea mayor a 0
+            if (limite > 0) {
+                let contador = 1;
+
+                // 4. El ciclo while generará todas las filas de un solo golpe
+                while (contador <= limite) {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${contador}</td>
+                            <td>${nombre}</td>
+                            <td>${correo}</td>
+                        </tr>
+                    `;
+                    // Aumentamos el contador para la siguiente fila
+                    contador++;
+                    window.open("ventana.html", "popup", "width=400,height=300,scrollbars=no,resizable=no");
+                    prompt("Se Generaron todas tus filas");
+                }
+            } else {
+                alert("Por favor, ingresa una cantidad de filas válida (mayor a 0).");
+            }
+        }
+    </script>
+
+</body>
+</html>
